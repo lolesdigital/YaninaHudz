@@ -5,7 +5,7 @@ type IconProps = {
   color?: string;
 };
 
-export const PersonIcon: React.FC<IconProps> = ({ size = 48, color = "#2F9C8F" }) => (
+export const PersonIcon: React.FC<IconProps> = ({ size = 48, color = "#7CB4E8" }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <circle cx="12" cy="7.5" r="3.5" stroke={color} strokeWidth="1.8" />
     <path
@@ -17,7 +17,7 @@ export const PersonIcon: React.FC<IconProps> = ({ size = 48, color = "#2F9C8F" }
   </svg>
 );
 
-export const ImageIcon: React.FC<IconProps> = ({ size = 40, color = "#2F9C8F" }) => (
+export const ImageIcon: React.FC<IconProps> = ({ size = 40, color = "#7CB4E8" }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <rect x="3" y="4" width="18" height="16" rx="3" stroke={color} strokeWidth="1.6" />
     <circle cx="9" cy="10" r="1.6" stroke={color} strokeWidth="1.4" />
@@ -67,7 +67,7 @@ export const DinnerIcon: React.FC<IconProps> = ({ size = 40, color = "#fff" }) =
   </svg>
 );
 
-export const LeafIcon: React.FC<IconProps> = ({ size = 48, color = "#2F9C8F" }) => (
+export const LeafIcon: React.FC<IconProps> = ({ size = 48, color = "#7CB4E8" }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <path
       d="M5 19c-1-6 2-13 14-14 1 8-3 13-9 14-1.7.2-3.4.2-5 0Z"
@@ -79,7 +79,7 @@ export const LeafIcon: React.FC<IconProps> = ({ size = 48, color = "#2F9C8F" }) 
   </svg>
 );
 
-export const DropIcon: React.FC<IconProps> = ({ size = 48, color = "#2F9C8F" }) => (
+export const DropIcon: React.FC<IconProps> = ({ size = 48, color = "#7CB4E8" }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <path
       d="M12 3s6 6.6 6 10.5a6 6 0 1 1-12 0C6 9.6 12 3 12 3Z"
@@ -90,7 +90,7 @@ export const DropIcon: React.FC<IconProps> = ({ size = 48, color = "#2F9C8F" }) 
   </svg>
 );
 
-export const AppleIcon: React.FC<IconProps> = ({ size = 48, color = "#2F9C8F" }) => (
+export const AppleIcon: React.FC<IconProps> = ({ size = 48, color = "#7CB4E8" }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <path
       d="M12.5 8.2c1.4-1.6 3.6-1.7 4.9-.4 1.6 1.6 1.6 5-1 8-1.4 1.6-2.6 2.4-3.9 2.4s-2.4-.8-3.9-2.4c-2.6-3-2.6-6.4-1-8 1.3-1.3 3.4-1.2 4.9.4Z"
@@ -102,7 +102,7 @@ export const AppleIcon: React.FC<IconProps> = ({ size = 48, color = "#2F9C8F" })
   </svg>
 );
 
-export const HeartCheckIcon: React.FC<IconProps> = ({ size = 48, color = "#2F9C8F" }) => (
+export const HeartCheckIcon: React.FC<IconProps> = ({ size = 48, color = "#7CB4E8" }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <path
       d="M12 20s-7-4.4-9.3-8.8C1.3 8 3 5 6.2 5c1.9 0 3.3 1 4.2 2.4C11.3 6 12.7 5 14.6 5 17.8 5 19.5 8 18.1 11.2 16 15.6 12 20 12 20Z"

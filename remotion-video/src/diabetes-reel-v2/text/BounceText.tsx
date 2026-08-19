@@ -7,30 +7,66 @@ type BounceTextProps = {
   delay?: number;
   fontSize?: number;
   highlight?: string[];
+  stagger?: number;
+};
+
+const Word: React.FC<{
+  word: string;
+  delay: number;
+  fontSize: number;
+  highlighted: boolean;
+}> = ({ word, delay, fontSize, highlighted }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = Math.max(0, frame - delay);
+
+  const enter = spring({
+    frame: local,
+    fps,
+    config: { damping: 12, mass: 0.7, stiffness: 200 },
+  });
+
+  const translateY = (1 - enter) * 15;
+  const opacity = Math.min(1, enter * 1.3);
+
+  // A single extra heartbeat pulse (1 -> 1.08 -> 1) right after the word settles,
+  // only for the highlighted word/phrase.
+  const pulse = highlighted
+    ? spring({
+        frame: Math.max(0, frame - delay - 16),
+        fps,
+        config: { damping: 6, mass: 0.4, stiffness: 260 },
+      })
+    : 0;
+  const pulseScale = 1 + Math.sin(Math.min(pulse, 1) * Math.PI) * 0.08;
+
+  return (
+    <span
+      style={{
+        display: "inline-block",
+        color: highlighted ? colors.accentDark : colors.text,
+        transform: `translateY(${translateY}px) scale(${pulseScale})`,
+        opacity,
+        marginRight: "0.28em",
+      }}
+    >
+      {word}
+    </span>
+  );
 };
 
 /**
- * Whole block bounces in at once with a spring — an "alert" feeling
- * without being aggressive (no color-flash, no shake, just a soft rebound).
+ * Word-by-word entrance: each word gets its own spring, staggered a few
+ * frames apart (opacity 0->1, translateY 15px->0). The highlighted
+ * word/phrase gets one extra "heartbeat" pulse once it has settled.
  */
 export const BounceText: React.FC<BounceTextProps> = ({
   text,
   delay = 0,
   fontSize = 62,
   highlight = [],
+  stagger = 3.5,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  const enter = spring({
-    frame: Math.max(0, frame - delay),
-    fps,
-    config: { damping: 10, mass: 0.8, stiffness: 160 },
-  });
-
-  const scale = 0.6 + enter * 0.4;
-  const opacity = Math.min(1, enter * 1.3);
-
   const words = text.split(" ");
 
   return (
@@ -42,8 +78,6 @@ export const BounceText: React.FC<BounceTextProps> = ({
         lineHeight: 1.2,
         color: colors.text,
         textAlign: "center",
-        transform: `scale(${scale})`,
-        opacity,
       }}
     >
       {words.map((word, i) => {
@@ -51,9 +85,13 @@ export const BounceText: React.FC<BounceTextProps> = ({
           word.toLowerCase().includes(h.toLowerCase())
         );
         return (
-          <span key={i} style={{ color: isHighlighted ? colors.accent : colors.text }}>
-            {word}{" "}
-          </span>
+          <Word
+            key={i}
+            word={word}
+            delay={delay + i * stagger}
+            fontSize={fontSize}
+            highlighted={isHighlighted}
+          />
         );
       })}
     </div>

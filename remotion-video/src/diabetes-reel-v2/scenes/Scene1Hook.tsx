@@ -2,6 +2,8 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Background } from "../layers/Background";
 import { Illustration } from "../layers/Illustration";
+import { StepBadge } from "../layers/StepBadge";
+import { Footer } from "../layers/Footer";
 import { BounceText } from "../text/BounceText";
 import { PersonIcon } from "../icons";
 import { colors } from "../theme";
@@ -11,12 +13,14 @@ import { z } from "zod";
 type Props = {
   illustration: z.infer<typeof illustrationSchema>;
   text: z.infer<typeof elementSchema>;
+  footerLogoSrc?: string;
 };
 
-export const Scene1Hook: React.FC<Props> = ({ illustration, text }) => {
+export const Scene1Hook: React.FC<Props> = ({ illustration, text, footerLogoSrc = "" }) => {
   return (
     <AbsoluteFill>
       <Background />
+      <StepBadge step={1} />
 
       <Illustration
         {...illustration}
@@ -26,8 +30,7 @@ export const Scene1Hook: React.FC<Props> = ({ illustration, text }) => {
         height={520}
         caption="Higgsfield: persona mirando el celular con expresión de preocupación/duda, estilo ilustrado cálido, recortada sin fondo"
         icon={<PersonIcon size={42} color={colors.accent} />}
-        delay={0}
-        from="none"
+        ringDelay={0}
       />
 
       <div
@@ -42,11 +45,14 @@ export const Scene1Hook: React.FC<Props> = ({ illustration, text }) => {
       >
         <BounceText
           text="Te acaban de diagnosticar diabetes. Mirá esto ANTES de googlear todo."
-          delay={6}
+          delay={4}
+          stagger={1.4}
           fontSize={58}
           highlight={["ANTES"]}
         />
       </div>
+
+      <Footer logoSrc={footerLogoSrc} />
     </AbsoluteFill>
   );
 };

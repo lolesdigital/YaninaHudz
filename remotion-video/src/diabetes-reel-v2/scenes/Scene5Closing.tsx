@@ -2,6 +2,8 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Background } from "../layers/Background";
 import { Illustration } from "../layers/Illustration";
+import { StepBadge } from "../layers/StepBadge";
+import { Footer } from "../layers/Footer";
 import { FadeSlideText } from "../text/FadeSlideText";
 import { HeartCheckIcon } from "../icons";
 import { illustrationSchema, elementSchema } from "../schema";
@@ -10,12 +12,14 @@ import { z } from "zod";
 type Props = {
   illustration: z.infer<typeof illustrationSchema>;
   text: z.infer<typeof elementSchema>;
+  footerLogoSrc?: string;
 };
 
-export const Scene5Closing: React.FC<Props> = ({ illustration, text }) => {
+export const Scene5Closing: React.FC<Props> = ({ illustration, text, footerLogoSrc = "" }) => {
   return (
     <AbsoluteFill>
       <Background />
+      <StepBadge step={5} />
 
       <Illustration
         {...illustration}
@@ -25,8 +29,7 @@ export const Scene5Closing: React.FC<Props> = ({ illustration, text }) => {
         height={520}
         caption="Higgsfield: persona sonriendo con calma junto a un profesional de la salud en consulta médica, estilo ilustrado suave / halftone cálido, recortada sin fondo"
         icon={<HeartCheckIcon size={42} />}
-        delay={0}
-        from="none"
+        ringDelay={0}
       />
 
       <div
@@ -49,6 +52,8 @@ export const Scene5Closing: React.FC<Props> = ({ illustration, text }) => {
           slideDistance={18}
         />
       </div>
+
+      <Footer logoSrc={footerLogoSrc} delay={70} />
     </AbsoluteFill>
   );
 };

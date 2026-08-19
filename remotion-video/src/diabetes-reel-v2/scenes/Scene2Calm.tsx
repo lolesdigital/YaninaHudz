@@ -2,6 +2,8 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Background } from "../layers/Background";
 import { Illustration } from "../layers/Illustration";
+import { StepBadge } from "../layers/StepBadge";
+import { Footer } from "../layers/Footer";
 import { TypewriterText } from "../text/TypewriterText";
 import { PersonIcon } from "../icons";
 import { colors } from "../theme";
@@ -11,12 +13,14 @@ import { z } from "zod";
 type Props = {
   illustration: z.infer<typeof illustrationSchema>;
   text: z.infer<typeof elementSchema>;
+  footerLogoSrc?: string;
 };
 
-export const Scene2Calm: React.FC<Props> = ({ illustration, text }) => {
+export const Scene2Calm: React.FC<Props> = ({ illustration, text, footerLogoSrc = "" }) => {
   return (
     <AbsoluteFill>
       <Background />
+      <StepBadge step={2} />
 
       <Illustration
         {...illustration}
@@ -26,8 +30,7 @@ export const Scene2Calm: React.FC<Props> = ({ illustration, text }) => {
         height={520}
         caption="Higgsfield: persona respirando tranquila, mano en el pecho, gesto de calma, estilo ilustrado cálido, recortada sin fondo"
         icon={<PersonIcon size={42} color={colors.accent} />}
-        delay={0}
-        from="bottom"
+        ringDelay={0}
       />
 
       <div
@@ -47,6 +50,8 @@ export const Scene2Calm: React.FC<Props> = ({ illustration, text }) => {
           charsPerSecond={17}
         />
       </div>
+
+      <Footer logoSrc={footerLogoSrc} />
     </AbsoluteFill>
   );
 };

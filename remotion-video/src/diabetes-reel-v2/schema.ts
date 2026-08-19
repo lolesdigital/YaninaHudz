@@ -46,6 +46,7 @@ export const diabetesReelV2Schema = z.object({
     illustration: illustrationSchema,
     text: elementSchema,
   }),
+  footerLogoSrc: z.string(),
 });
 
 export type DiabetesReelV2Props = z.infer<typeof diabetesReelV2Schema>;
@@ -77,4 +78,5 @@ export const diabetesReelV2DefaultProps: DiabetesReelV2Props = {
     illustration: { ...defaultIllustration },
     text: { ...defaultElement },
   },
+  footerLogoSrc: "",
 };

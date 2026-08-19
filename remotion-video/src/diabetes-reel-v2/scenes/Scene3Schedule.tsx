@@ -2,6 +2,9 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring } from "remotion";
 import { Background } from "../layers/Background";
 import { Illustration } from "../layers/Illustration";
+import { StepBadge } from "../layers/StepBadge";
+import { Footer } from "../layers/Footer";
+import { CheckBadge } from "../layers/CheckBadge";
 import { FadeSlideText } from "../text/FadeSlideText";
 import { BreakfastIcon, LunchIcon, SnackIcon, DinnerIcon } from "../icons";
 import { colors, fontFamilyBody } from "../theme";
@@ -15,6 +18,7 @@ type Props = {
   icon3: z.infer<typeof elementSchema>;
   icon4: z.infer<typeof elementSchema>;
   text: z.infer<typeof elementSchema>;
+  footerLogoSrc?: string;
 };
 
 const MEALS = [
@@ -25,6 +29,8 @@ const MEALS = [
 ];
 
 const CENTERS = [225, 435, 645, 855];
+const ICON_STAGGER = 5;
+const ICONS_START = 18;
 
 const MealBadge: React.FC<{
   index: number;
@@ -33,41 +39,53 @@ const MealBadge: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { Icon, label } = MEALS[index];
+  const delay = ICONS_START + index * ICON_STAGGER;
 
   const pop = spring({
-    frame: Math.max(0, frame - (18 + index * 6)),
+    frame: Math.max(0, frame - delay),
     fps,
-    config: { damping: 10, stiffness: 190 },
+    config: { damping: 11, stiffness: 190 },
   });
+  const rotate = -15 * (1 - pop);
+
+  // Individual idle bounce once settled, ~3px, distinct phase per icon.
+  const settled = Math.max(0, frame - delay - 20);
+  const idleBounce =
+    settled > 0 ? Math.sin(settled / 12 + index * 1.4) * 3 : 0;
 
   return (
     <div
       style={{
         position: "absolute",
-        top: 760 + el.y,
+        top: 760 + el.y + idleBounce,
         left: CENTERS[index] - 65 + el.x,
         width: 130,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         gap: 10,
-        transform: `scale(${el.scale * Math.max(pop, 0.001)})`,
+        transform: `scale(${el.scale * Math.max(pop, 0.001)}) rotate(${rotate}deg)`,
         transformOrigin: "top center",
       }}
     >
-      <div
-        style={{
-          width: 100,
-          height: 100,
-          borderRadius: 100,
-          background: colors.accent,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          boxShadow: `0 16px 26px ${colors.accent}44`,
-        }}
-      >
-        <Icon size={40} color="#fff" />
+      <div style={{ position: "relative" }}>
+        <div
+          style={{
+            width: 100,
+            height: 100,
+            borderRadius: 100,
+            background: colors.accent,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            boxShadow: `0 16px 26px ${colors.accent}55`,
+          }}
+        >
+          <Icon size={40} color="#fff" />
+        </div>
+        <div style={{ position: "absolute", bottom: -4, right: -4 }}>
+          <CheckBadge delay={delay + 17} size={30} />
+        </div>
       </div>
       <div
         style={{
@@ -90,10 +108,12 @@ export const Scene3Schedule: React.FC<Props> = ({
   icon3,
   icon4,
   text,
+  footerLogoSrc = "",
 }) => {
   return (
     <AbsoluteFill>
       <Background />
+      <StepBadge step={3} />
 
       <Illustration
         {...illustration}
@@ -102,8 +122,7 @@ export const Scene3Schedule: React.FC<Props> = ({
         width={420}
         height={420}
         caption="Higgsfield: plato de comida saludable visto desde arriba, dividido en porciones, recortado sin fondo"
-        delay={0}
-        from="bottom"
+        ringDelay={0}
       />
 
       <MealBadge index={0} el={icon1} />
@@ -127,6 +146,8 @@ export const Scene3Schedule: React.FC<Props> = ({
           fontSize={32}
         />
       </div>
+
+      <Footer logoSrc={footerLogoSrc} />
     </AbsoluteFill>
   );
 };

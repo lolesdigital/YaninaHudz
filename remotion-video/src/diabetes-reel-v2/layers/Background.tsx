@@ -1,19 +1,29 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate } from "remotion";
 import { colors } from "../theme";
 
 /**
- * Fixed background, identical on every scene: soft off-white/celeste with a
- * subtle dot texture and two static, very low-opacity soft shapes for depth.
- * No motion here on purpose — the brief asks for calm, not energy.
+ * Background runs the whole scene: dots parallax diagonally a few px over
+ * the scene's duration, and the big soft circles "breathe" (scale 1 -> 1.03)
+ * on a slow sinusoid so nothing ever looks frozen.
  */
 export const Background: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+
+  const parallax = interpolate(frame, [0, durationInFrames], [0, 15], {
+    extrapolateRight: "clamp",
+  });
+
+  const breathe = 1 + Math.sin((frame / 90) * Math.PI * 2) * 0.015;
+
   return (
     <AbsoluteFill style={{ backgroundColor: colors.bg, overflow: "hidden" }}>
       <AbsoluteFill
         style={{
           backgroundImage: `radial-gradient(${colors.bgTextureDot} 1.6px, transparent 1.6px)`,
           backgroundSize: "34px 34px",
+          backgroundPosition: `${parallax}px ${parallax}px`,
           opacity: 0.55,
         }}
       />
@@ -27,6 +37,7 @@ export const Background: React.FC = () => {
           opacity: 0.55,
           top: -360,
           left: -280,
+          transform: `scale(${breathe})`,
         }}
       />
       <div
@@ -39,6 +50,7 @@ export const Background: React.FC = () => {
           opacity: 0.45,
           bottom: -300,
           right: -240,
+          transform: `scale(${2 - breathe})`,
         }}
       />
     </AbsoluteFill>

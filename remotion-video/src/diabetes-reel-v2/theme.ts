@@ -1,12 +1,12 @@
 export const colors = {
-  bg: "#F5FAF8",
-  bgTextureDot: "#DCEDE7",
+  bg: "#E4EFF9",
+  bgTextureDot: "#CBE0F4",
   panel: "#FFFFFF",
-  accent: "#2F9C8F",
-  accentSoft: "#DDF0EC",
-  accentDark: "#1F6E64",
-  text: "#1E3A3A",
-  textSoft: "#5C7C78",
+  accent: "#7CB4E8",
+  accentSoft: "#D3E6F8",
+  accentDark: "#173A5E",
+  text: "#173A5E",
+  textSoft: "#4E6C8C",
 };
 
 export const fps = 30;
