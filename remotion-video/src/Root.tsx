@@ -1,9 +1,10 @@
 import "./index.css";
-import { MyComposition } from "./Composition";
+import { MyComposition, DiabetesReelComposition } from "./Composition";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <DiabetesReelComposition />
       <MyComposition />
     </>
   );

@@ -1,4 +1,5 @@
 import { CalculateMetadataFunction, Composition } from "remotion";
+import { DiabetesReel, TOTAL_DURATION } from "./diabetes-reel/DiabetesReel";
 
 type Props = {};
 
@@ -22,4 +23,17 @@ export const MyComposition = () => {
 
 export const MyComponent: React.FC<Props> = () => {
   return null;
+};
+
+export const DiabetesReelComposition = () => {
+  return (
+    <Composition
+      id="DiabetesReel"
+      component={DiabetesReel}
+      durationInFrames={TOTAL_DURATION}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+  );
 };
